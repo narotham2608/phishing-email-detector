@@ -1,0 +1,85 @@
+import pandas as pd
+import re
+
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import classification_report
+
+ata = pd.read_csv("emails.csv")
+
+print("========================================")
+print("   PHISHING EMAIL DETECTION SYSTEM")
+print("========================================")
+
+print("\nDataset Loaded Successfully!\n")
+
+rint(data.head())
+
+def clean_text(text):
+text = text.lower()
+
+text = re.sub(r"http\S+", "", text)
+
+text = re.sub(r"[^a-zA-Z\s]", "", text)
+
+    return text
+ata["text"] = data["text"].apply(clean_text)
+
+X = data["text"]
+y = data["label"]
+
+ectorizer = TfidfVectorizer()
+
+X_vectorized = vectorizer.fit_transform(X)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X_vectorized,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+odel = MultinomialNB()
+
+model.fit(X_train, y_train)
+
+print("\nModel Training Completed Successfully!")
+
+
+y_pred = model.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)rint("\n========================================")
+print("         MODEL PERFORMANCE")
+print("========================================")
+
+print(f"\nAccuracy : {accuracy * 100:.2f}%")
+
+print("\nClassification Report:\n")
+print(classification_report(y_test, y_pred))
+
+print("\nConfusion Matrix:\n")
+print(confusion_matrix(y_test, y_pred))
+
+print("\n========================================")
+print("          TEST CUSTOM EMAIL")
+print("========================================")
+
+custom_email = input("\nEnter Email Message:\n")
+
+custom_email = clean_text(custom_email)
+
+custom_vector = vectorizer.transform([custom_email])
+rediction = model.predict(custom_vector)
+
+print("\n========================================")
+print("             PREDICTION")
+print("========================================")
+
+if prediction[0] == "phishing":
+    print("\n⚠️ WARNING: This Email is PHISHING")
+else:
+    print("\n✅ This Email is SAFE")
+
+print("\nProgram Finished Successfully!")
